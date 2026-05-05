@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shaghayegh V. — Math Tutor & Green Lesson</title>
+  <meta name="description" content="Patient, visual maths tutoring for GCSE, A Levels, and IB students. Book a private lesson on Preply, join a group class on Outschool, or browse worksheets at Green Lesson.">
+
+  <style>
+    /* ============================================================
+       DESIGN TOKENS
+       Change these to retheme the whole page.
+    ============================================================ */
+    :root {
+      --ink:      #1a1a1a;    /* main text */
+      --line:     #2a2a2a;    /* border colour */
+      --card:     #fffdf8;    /* card background */
+      --gold:     #f4cf63;
+      --green:    #63b27b;
+      --green-lt: #dff1e4;
+      --mint:     #9ad9b0;
+      --sky:      #b8dde8;
+      --preply:     #f7a8c4;   /* pepto bismol pink */
+      --outschool:  #c5b0f5;   /* outschool purple */
+      --shadow:     0 2px 8px rgba(0,0,0,0.10);
+
+      /* Border radius scale — use these everywhere */
+      --r-sm:  0px;
+      --r-md:  0px;
+      --r-lg:  0px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Avenir Next", "Gill Sans", sans-serif;
+      color: var(--ink);
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at top left,  rgba(244,207,99,0.35),  transparent 26rem),
+        radial-gradient(circle at top right, rgba(154,217,176,0.35), transparent 22rem),
+        linear-gradient(180deg, #fff7ea 0%, #fffdf8 100%);
+    }
+
+    a { color: inherit; }
+
+    /* ============================================================
+       LAYOUT WRAPPER
+       Controls max-width and side padding on all screen sizes.
+    ============================================================ */
+    .page {
+      width: min(1080px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1rem 0 5rem;
+    }
+
+    /* ============================================================
+       SECTION TITLES
+       Used for h2 headings between major sections.
+    ============================================================ */
+    .section-title {
+      margin: 3rem 0 1.25rem;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+    }
+
+    h1, h2, h3 { margin: 0 0 0.75rem; line-height: 1.05; }
+
+    h1 { font-size: clamp(2.6rem, 5.5vw, 5rem); letter-spacing: -0.04em; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.2rem); }
+
+    /* ============================================================
+       CARD / PANEL
+       The white bordered box used throughout the page.
+       Add a colour modifier class for tinted variants.
+    ============================================================ */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+      padding: 1.75rem;
+    }
+
+    .card-gold      { background: #fff9de; }
+    .card-green     { background: #effaf1; }
+    .card-preply    { background: #fde8f1; }
+    .card-outschool { background: #ede8fb; }
+    .card-sky       { background: #eaf6fb; }
+
+    /* ============================================================
+       BUTTONS
+       .btn is the base. Add a colour modifier for each variant.
+    ============================================================ */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 1.2rem;
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s, box-shadow 0.1s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--line);
+    }
+
+    .btn-preply    { background: var(--preply); }
+    .btn-outschool { background: var(--outschool); }
+    .btn-green     { background: var(--green); color: #f0fff4; }
+    .btn-gold      { background: var(--gold); }
+    .btn-sky       { background: var(--sky); }
+    .btn-sage      { background: var(--green-lt); }
+
+    /* ============================================================
+       TOP BAR BADGES
+       Small pill links in the navigation bar.
+    ============================================================ */
+    .badge {
+      display: inline-block;
+      padding: 0.35rem 0.85rem;
+      border: 2px solid var(--line);
+      border-radius: 0;
+      box-shadow: 3px 3px 0 var(--line);
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* ============================================================
+       TOP BAR
+    ============================================================ */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 1rem 0 1.5rem;
+    }
+
+    .topbar-brand { font-weight: 800; font-size: 1.05rem; }
+
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+    /* ============================================================
+       STATEMENT HEADLINE
+       The large "Become Math Native." text above the hero.
+    ============================================================ */
+    .statement {
+      padding: 2.5rem 0 1rem;
+      text-align: center;
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+
+    /* ============================================================
+       HERO  (two-column: intro text + benefits checklist)
+    ============================================================ */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+
+    /* Subtle green tint on the left hero card */
+    .hero-copy {
+      background:
+        linear-gradient(135deg, rgba(99,178,123,0.12), transparent 50%),
+        rgba(255,255,255,0.96);
+    }
+
+    /* Tag row below hero description ("clear steps", etc.) */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0;
+    }
+
+    .tag {
+      padding: 0.3rem 0.8rem;
+      border: 2px solid var(--line);
+      border-radius: var(--r-sm);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Add .tag-check to tags that should show a checkmark */
+    .tag-check::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    /* Row of buttons below hero text */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Right-side hero panel with gradient background */
+    .hero-aside {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(99,178,123,0.22), transparent 6rem),
+        radial-gradient(circle at 80% 15%, rgba(184,221,232,0.38), transparent 7rem),
+        linear-gradient(180deg, #fffefc 0%, #fff7f0 100%);
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 1rem;
+    }
+
+    /* Checklist inside the hero aside */
+    .checklist {
+      padding: 1rem 1rem 1rem 1.1rem;
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      background: rgba(255,255,255,0.92);
+    }
+
+    .checklist h3 { font-size: 1.1rem; margin-bottom: 0.8rem; }
+
+    .checklist ul { margin: 0; padding: 0; list-style: none; }
+
+    .checklist li {
+      position: relative;
+      padding-left: 1.7rem;
+      margin: 0 0 0.7rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    /* ============================================================
+       PLATFORM CARDS  (Preply, Outschool, Green Lesson, Contact)
+       Two-column grid.
+    ============================================================ */
+    .platform-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .platform-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .platform-card .icon { font-size: 2.2rem; line-height: 1; }
+    .platform-card h3    { font-size: 1.1rem; margin: 0; }
+    .platform-card p     { font-size: 0.95rem; margin: 0; flex: 1; }
+
+    /* ============================================================
+       SUBJECTS  (pill tags)
+    ============================================================ */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+
+    .pill {
+      padding: 0.55rem 1rem;
+      border: 2px solid var(--line);
+      border-radius: var(--r-sm);
+      background: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* ============================================================
+       ABOUT  (photo placeholder + bio text)
+    ============================================================ */
+    .about-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .about-grid img {
+      width: 100%;
+      display: block;
+      border: 2px solid var(--line);
+      border-radius: var(--r-lg);
+      box-shadow: var(--shadow);
+    }
+
+    /* ============================================================
+       TESTIMONIALS  (two-column quote grid)
+    ============================================================ */
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .testimonial blockquote {
+      margin: 0 0 0.75rem;
+      font-style: italic;
+      line-height: 1.55;
+    }
+
+    .testimonial cite {
+      font-weight: 700;
+      font-style: normal;
+      font-size: 0.88rem;
+    }
+
+    /* ============================================================
+       NEWSLETTER FORM
+    ============================================================ */
+    .newsletter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1 1 18rem;
+      padding: 0.8rem 1rem;
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      background: white;
+    }
+
+    .newsletter-form input[type="email"]:focus {
+      box-shadow: 0 0 0 3px rgba(99,178,123,0.4);
+    }
+
+    /* ============================================================
+       CONTACT  (QR code + links side by side)
+    ============================================================ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 1.25rem;
+    }
+
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* The QR canvas/image is injected by qrcode.js */
+    #qr-code canvas,
+    #qr-code img {
+      display: block;
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow);
+    }
+
+    .qr-label {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .contact-row a  { text-decoration: underline; }
+    .contact-row .icon { font-size: 1.3rem; width: 2rem; text-align: center; }
+
+    /* ============================================================
+       PULL QUOTE  — personal quote block used in the About section
+    ============================================================ */
+    .pull-quote {
+      margin: 1.5rem 0 0;
+      padding: 1rem 1.25rem;
+      border-left: 4px solid var(--green);
+      background: var(--green-lt);
+      border-radius: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ============================================================
+       FULLY BOOKED NOTICE  — fire banner shown near Preply references
+    ============================================================ */
+    .notice {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      background: #fff0e0;
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      box-shadow: var(--shadow);
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 1.25rem;
+    }
+
+    .notice .notice-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+    /* ============================================================
+       Q&A  — native <details> accordion, no JavaScript needed
+    ============================================================ */
+    .faq { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; }
+
+    .faq details {
+      border: 2px solid var(--line);
+      border-radius: var(--r-md);
+      background: white;
+      overflow: hidden;
+    }
+
+    .faq summary {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;       /* hides default triangle in Firefox */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    /* hide webkit default arrow */
+    .faq summary::-webkit-details-marker { display: none; }
+
+    /* rotate the + to × when open */
+    .faq summary::after { content: "+"; font-size: 1.3rem; line-height: 1; }
+    .faq details[open] summary::after { content: "×"; }
+
+    .faq details[open] { background: var(--green-lt); }
+
+    .faq .answer {
+      padding: 0 1.25rem 1rem;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ============================================================
+       HOW I TEACH  — three-column grid of method cards
+    ============================================================ */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .method-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .method-card .icon { font-size: 2rem; line-height: 1; }
+    .method-card h3    { font-size: 1rem; margin: 0; }
+    .method-card p     { font-size: 0.95rem; margin: 0; }
+
+    @media (max-width: 860px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       RECOMMENDED RESOURCES
+       IXL callout + book grid
+    ============================================================ */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .book-spine {
+      height: 8px;
+      border-radius: 0;
+      margin: -1.75rem -1.75rem 1rem;  /* bleed to card edges */
+    }
+
+    .book-card h3  { font-size: 0.98rem; margin: 0; }
+    .book-card p   { font-size: 0.88rem; margin: 0; flex: 1; opacity: 0.85; }
+    .book-card cite { font-size: 0.82rem; font-style: normal; font-weight: 700; opacity: 0.65; }
+
+    .ixl-callout {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .ixl-callout .icon { font-size: 2.5rem; flex-shrink: 0; }
+
+    @media (max-width: 860px) {
+      .book-grid      { grid-template-columns: repeat(2, 1fr); }
+      .resources-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      .book-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 2px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+
+    /* ============================================================
+       RESPONSIVE  — single column below 860px
+    ============================================================ */
+    @media (max-width: 860px) {
+      .hero,
+      .about-grid        { grid-template-columns: 1fr; }
+      .platform-grid     { grid-template-columns: 1fr; }
+      .testimonial-grid  { grid-template-columns: 1fr; }
+      .contact-grid      { grid-template-columns: 1fr; }
+      .topbar            { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ============================================================
+       TOP BAR  — brand name on the left, quick-link badges on the right
+       Update href values once real profile URLs are known.
+  ============================================================ -->
+  <header class="topbar">
+    <div class="topbar-brand">&#127807; Green Lesson &nbsp;·&nbsp; Shaghayegh V.</div>
+    <nav class="topbar-links" aria-label="Quick links">
+      <a class="badge" style="background:var(--preply);"
+         href="https://preply.com/en/tutor/PLACEHOLDER"
+         target="_blank" rel="noreferrer">Book on Preply</a>
+      <a class="badge" style="background:var(--outschool);"
+         href="https://outschool.com/teachers/PLACEHOLDER"
+         target="_blank" rel="noreferrer">Book a group lesson</a>
+      <a class="badge" style="background:var(--green-lt);"
+         href="https://sheymath.gumroad.com/"
+         target="_blank" rel="noreferrer">&#127807; Green Lesson Shop</a>
+      <a class="badge" style="background:var(--sky);"
+         href="#contact">Contact</a>
+    </nav>
+  </header>
+
+
+  <!-- ============================================================
+       STATEMENT  — large brand tagline, full-width
+  ============================================================ -->
+  <div class="statement" aria-label="Tagline">
+    Become Math Native.
+  </div>
+
+
+  <!-- ============================================================
+       HERO  — left: intro copy + CTAs  |  right: what students gain
+  ============================================================ -->
+  <section class="hero" aria-label="Introduction">
+
+    <!-- Left: intro text -->
+    <div class="card hero-copy">
+      <h1 style="text-align:center;">20 years of proven results.</h1>
+      <div class="tag-row" style="justify-content:center;">
+        <span class="tag">SAT</span>
+        <span class="tag">IB</span>
+        <span class="tag">GCSE</span>
+        <span class="tag">A-Levels</span>
+        <span class="tag">University</span>
+      </div>
+      <p>
+        Hi, I am Shaghayegh — a maths tutor with over two decades of experience helping
+        students build real confidence and reach their target scores.
+      </p>
+      <p>
+        I specialise in <strong>SAT Math</strong>, <strong>IB</strong>, and
+        <strong>GCSE</strong>, and I publish worksheets and visual guides through
+        <strong>Green Lesson</strong> for independent practice between sessions.
+      </p>
+      <div class="tag-row" style="justify-content:center;">
+        <span class="tag tag-check">clear steps</span>
+        <span class="tag tag-check">gentle explanations</span>
+        <span class="tag tag-check">visual learning</span>
+        <span class="tag tag-check">exam-ready skills</span>
+        <span class="tag tag-check">no panic practice</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-preply"
+           href="https://preply.com/en/tutor/PLACEHOLDER"
+           target="_blank" rel="noreferrer">Book a private lesson</a>
+        <a class="btn btn-outschool"
+           href="https://outschool.com/teachers/PLACEHOLDER"
+           target="_blank" rel="noreferrer">Join a group class</a>
+        <a class="btn btn-green"
+           href="https://sheymath.gumroad.com/"
+           target="_blank" rel="noreferrer">&#127807; Browse Green Lesson</a>
+      </div>
+    </div>
+
+    <!-- Right: checklist of outcomes -->
+    <aside class="card hero-aside" aria-label="What students gain">
+      <div class="checklist">
+        <h3>After working together:</h3>
+        <ul>
+          <li>Maths feels understandable, not intimidating</li>
+          <li>You know which step to take first instead of freezing</li>
+          <li>Common mistakes get spotted earlier</li>
+          <li>Practice becomes structured and manageable</li>
+          <li>Confidence grows before exams</li>
+        </ul>
+      </div>
+      <p style="margin:0; font-weight:700; font-size:0.95rem;">
+        Calm explanations, steady progress.
+      </p>
+    </aside>
+
+  </section>
+
+
+  <!-- ============================================================
+       PLATFORMS  — where to find / book Shaghayegh
+       Update all PLACEHOLDER values with real profile URLs.
+  ============================================================ -->
+  <!-- Fire notice — update text if availability changes -->
+  <div class="notice">
+    <span class="notice-icon">&#128293;</span>
+    <span>Shaghayegh is <strong>fully booked on Preply</strong> — high demand means spots fill fast.
+    Join a group class on Outschool now, or get in touch directly to be first on the waitlist.</span>
+  </div>
+
+  <h2 class="section-title">Find me online</h2>
+  <div class="platform-grid">
+
+    <article class="card card-preply platform-card">
+      <div class="icon">&#127979;</div>
+      <h3>1-to-1 tutoring — Preply</h3>
+      <p>Private sessions on Preply. Currently fully booked — visit the profile to read
+         reviews and join the waitlist.</p>
+      <a class="btn btn-preply"
+         href="https://preply.com/en/tutor/PLACEHOLDER"
+         target="_blank" rel="noreferrer">View Preply profile</a>
+    </article>
+
+    <article class="card card-outschool platform-card">
+      <div class="icon">&#128101;</div>
+      <h3>Group classes — Outschool</h3>
+      <p>Small-group maths classes. More affordable than private tutoring — great for
+         building confidence alongside peers.</p>
+      <a class="btn btn-gold"
+         href="https://outschool.com/teachers/PLACEHOLDER"
+         target="_blank" rel="noreferrer">See classes on Outschool</a>
+    </article>
+
+    <article class="card card-green platform-card">
+      <div class="icon">&#128218;</div>
+      <h3>&#127807; Green Lesson — Worksheets &amp; Zines</h3>
+      <p>Printable worksheet packs, visual mini-zines, and study guides for
+         self-paced practice between sessions.</p>
+      <a class="btn btn-green"
+         href="https://sheymath.gumroad.com/"
+         target="_blank" rel="noreferrer">&#127807; Open the Green Lesson shop</a>
+    </article>
+
+    <article class="card card-sky platform-card">
+      <div class="icon">&#128233;</div>
+      <h3>Not sure? Ask directly</h3>
+      <p>Not sure which option fits best — private lesson, group class, or a worksheet
+         pack? Message and I will point you in the right direction.</p>
+      <a class="btn btn-sky"
+         href="https://wa.me/PLACEHOLDER"
+         target="_blank" rel="noreferrer">Message on WhatsApp</a>
+    </article>
+
+  </div>
+
+
+  <!-- ============================================================
+       SUBJECTS  — qualifications and topic areas covered
+  ============================================================ -->
+  <h2 class="section-title">Subjects and levels</h2>
+  <section class="card" aria-label="Subject areas">
+    <p>I tutor across a range of topics and qualifications:</p>
+    <div class="pill-row">
+      <span class="pill">GCSE Maths</span>
+      <span class="pill">A Level Maths</span>
+      <span class="pill">A Level Further Maths</span>
+      <span class="pill">IB Mathematics</span>
+      <span class="pill">Algebra &amp; Functions</span>
+      <span class="pill">Statistics</span>
+      <span class="pill">Calculus</span>
+      <span class="pill">Geometry</span>
+      <span class="pill">Exam technique</span>
+      <span class="pill">Python programming</span>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       ABOUT  — bio, languages, Preply link
+       Replace the avatar emoji with a real <img> when ready.
+  ============================================================ -->
+  <h2 class="section-title">About me</h2>
+  <section class="card" aria-label="About Shaghayegh">
+    <div class="about-grid">
+
+      <img src="img/sv_portrait1.png" alt="Portrait of Shaghayegh">
+
+      <div>
+        <h3>Hi, I am Shaghayegh</h3>
+        <p>
+          I am a maths tutor with over 20 years of experience and a Bachelor's degree
+          in Mathematics from Kharazmi University. I specialise in SAT Math, IB, and
+          GCSE, helping students move from anxiety to confidence with patient,
+          structured teaching.
+        </p>
+        <p>
+          Through one-to-one sessions on Preply, group classes on Outschool, and my
+          Green Lesson resource shop, I break complex ideas into clear, manageable steps
+          with plenty of visual support.
+        </p>
+        <p>
+          I believe the right explanation at the right pace can completely change how a
+          student feels about maths — and that confidence built in a lesson carries
+          into exams.
+        </p>
+        <blockquote class="pull-quote">
+          "I genuinely love mathematics — and I have found that enthusiasm is contagious.
+          When a student sees that I find this exciting, something shifts."
+        </blockquote>
+        <p>
+          I teach in <strong>English</strong> and
+          <strong>Persian (Farsi / &#1601;&#1575;&#1585;&#1587;&#1740;)</strong> —
+          sessions can run fully in Persian or bilingual if that is more comfortable.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-preply"
+             href="https://preply.com/en/tutor/PLACEHOLDER"
+             target="_blank" rel="noreferrer">See my Preply profile</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HOW I TEACH  — teaching method highlights
+  ============================================================ -->
+  <h2 class="section-title">How I teach</h2>
+  <section class="card" aria-label="Teaching approach">
+
+    <div class="method-grid">
+
+      <div class="card card-green method-card">
+        <div class="icon">&#9997;&#65039;</div>
+        <h3>Highly interactive</h3>
+        <p>Every session is a conversation, not a lecture. I draw, annotate, and work
+           through problems live so you can follow each step as it happens — not just
+           watch a finished solution.</p>
+      </div>
+
+      <div class="card card-sky method-card">
+        <div class="icon">&#127820;</div>
+        <h3>iPad &amp; Apple Pencil</h3>
+        <p>I teach on an iPad with an Apple Pencil, so the whiteboard is always clean
+           and readable. Diagrams, worked examples, and annotations are drawn in real
+           time — no blurry camera pointing at a notepad.</p>
+      </div>
+
+      <div class="card card-gold method-card">
+        <div class="icon">&#128196;</div>
+        <h3>File sharing after every session</h3>
+        <p>Everything we cover gets saved and shared — notes, annotated diagrams, and
+           worked examples. You leave each session with a file you can review at your
+           own pace, not just a memory of what happened.</p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS  — replace placeholder quotes with real ones
+       Good sources: Preply review tab, direct student messages.
+  ============================================================ -->
+  <!-- ============================================================
+       Q&A  — click any question to expand the answer
+       Add or remove <details> blocks to update questions.
+  ============================================================ -->
+  <h2 class="section-title">Common questions</h2>
+  <section class="card" aria-label="Q&A">
+    <div class="faq">
+
+      <details>
+        <summary>Are you currently taking new students?</summary>
+        <p class="answer">Private slots on Preply are currently full, but you can join the waitlist via my profile.
+        Group classes on Outschool are open — a great way to get started while waiting for a private slot.</p>
+      </details>
+
+      <details>
+        <summary>What levels and subjects do you cover?</summary>
+        <p class="answer">I specialise in SAT Math, GCSE, A Level (including Further Maths), and IB Mathematics.
+        Topics include algebra, calculus, statistics, geometry, and exam technique.</p>
+      </details>
+
+      <details>
+        <summary>Do you teach in Persian?</summary>
+        <p class="answer">Yes — sessions can run fully in Persian (Farsi), fully in English, or bilingual.
+        Just let me know your preference when you get in touch.</p>
+      </details>
+
+      <details>
+        <summary>What is the difference between a private lesson and a group class?</summary>
+        <p class="answer">Private lessons on Preply are one-to-one and move at your exact pace — ideal for targeted
+        exam prep or catching up on specific topics. Group classes on Outschool are small-group sessions at a
+        lower price point, great for building confidence alongside peers.</p>
+      </details>
+
+      <details>
+        <summary>How do sessions work technically?</summary>
+        <p class="answer">Sessions run online. I use an iPad and Apple Pencil as a live digital whiteboard —
+        everything is drawn and annotated in real time so it is always clear and readable.
+        After each session I share the notes and worked examples as a file you can keep.</p>
+      </details>
+
+      <details>
+        <summary>What are the Green Lesson worksheets?</summary>
+        <p class="answer">Green Lesson is my shop of printable worksheet packs, visual mini-zines, and study guides.
+        They are designed for independent practice between sessions — calm, clearly laid out, and focused on
+        specific topics. Available at any time via the shop, no lesson booking required.</p>
+      </details>
+
+    </div>
+  </section>
+
+
+  <h2 class="section-title">What students say</h2>
+  <section aria-label="Student testimonials">
+    <div class="testimonial-grid">
+
+      <div class="card testimonial" style="grid-column: 1 / -1;">
+        <blockquote>
+          "Shaghayegh is a wonderful teacher. My daughter was always good at mathematics,
+          but recently she had started developing a fear of the subject. Conceptually she
+          was strong, but frequent calculation errors made her lose confidence, and she
+          also became very slow in her work. We tried a few teachers on Preply, but their
+          teaching methodology didn't suit my daughter. Then we met Shaghayegh, and the
+          difference was visible within just a few classes. My daughter began to regain
+          her confidence and, most importantly, started enjoying mathematics again. It has
+          been a month now since Shaghayegh started teaching her, and my daughter
+          genuinely looks forward to her classes. Shaghayegh teaches in a motivating,
+          patient, and enjoyable manner, which has made learning stress-free and engaging.
+          My daughter herself has clearly said that she wants to continue her classes with
+          Shaghayegh, which speaks volumes about her teaching quality. I would highly
+          recommend her to any parent looking for a supportive and effective math teacher."
+        </blockquote>
+        <cite>— Parent of a GCSE student, via Preply</cite>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       RECOMMENDED RESOURCES  — IXL + books
+       Update book titles, authors, and colours to match real recommendations.
+  ============================================================ -->
+  <!-- ============================================================
+       RECOMMENDATIONS  — books and tools Shaghayegh tells her students about.
+       To add a book: copy any book-card article block and update the fields.
+       To add a site: copy any site-card article block and update the fields.
+       Spine colours are decorative — pick any colour value you like.
+  ============================================================ -->
+  <h2 class="section-title">What I recommend to my students</h2>
+  <div class="book-grid">
+
+    <!-- ── Sites & tools ── -->
+
+    <article class="card card-sky book-card">
+      <div class="book-spine" style="background:#b8dde8;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#127919;</div>
+      <h3>IXL — daily practice</h3>
+      <cite>ixl.com</cite>
+      <p>My top recommendation for independent practice. Covers every topic from primary through A Level, adapts to your level, and gives instant feedback. Even 15 minutes a day makes a real difference.</p>
+      <a class="btn btn-sky" href="https://www.ixl.com/" target="_blank" rel="noreferrer">Visit IXL</a>
+    </article>
+
+    <!-- ── Books ── -->
+
+    <article class="card book-card">
+      <div class="book-spine" style="background:#9ad9b0;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#128218;</div>
+      <h3>Basic Mathematics</h3>
+      <cite>Serge Lang</cite>
+      <p>The book I return to again and again. Lang builds arithmetic, algebra, and geometry from the ground up with absolute clarity. Essential reading before tackling calculus.</p>
+    </article>
+
+    <article class="card book-card">
+      <div class="book-spine" style="background:#f7a8c4;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#128218;</div>
+      <h3>How to Solve It</h3>
+      <cite>G. Polya</cite>
+      <p>The classic guide to mathematical thinking. Teaches you how to approach any problem you have never seen before — a skill no textbook drills directly.</p>
+    </article>
+
+    <article class="card book-card">
+      <div class="book-spine" style="background:#c5b0f5;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#128218;</div>
+      <h3>The Calculus Lifesaver</h3>
+      <cite>Adrian Banner</cite>
+      <p>Warm, thorough, and genuinely funny. The most student-friendly companion for A Level and first-year university calculus I have come across.</p>
+    </article>
+
+    <article class="card book-card">
+      <div class="book-spine" style="background:#f4cf63;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#128218;</div>
+      <h3>Love and Math</h3>
+      <cite>Edward Frenkel</cite>
+      <p>A mathematician's memoir that reveals the beauty behind abstract maths. Perfect for students who want to feel something about the subject, not just pass an exam.</p>
+    </article>
+
+    <article class="card book-card">
+      <div class="book-spine" style="background:#ef8c62;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#128218;</div>
+      <h3>Fermat's Last Theorem</h3>
+      <cite>Simon Singh</cite>
+      <p>A gripping story about one of maths' greatest mysteries. Shows that mathematics is full of drama, obsession, and wonder — not just equations on a page.</p>
+    </article>
+
+    <article class="card card-green book-card">
+      <div class="book-spine" style="background:#63b27b;"></div>
+      <div class="icon" style="font-size:1.6rem;">&#127807;</div>
+      <h3>&#127807; Green Lesson worksheets</h3>
+      <cite>by Shaghayegh — greenlesson on Gumroad</cite>
+      <p>My own printable worksheet packs and visual study guides — designed specifically for GCSE, A Level, and IB students who want calm, structured practice between sessions.</p>
+      <a class="btn btn-green" href="https://sheymath.gumroad.com/" target="_blank" rel="noreferrer">Browse the shop</a>
+    </article>
+
+  </div>
+
+
+  <!-- ============================================================
+       NEWSLETTER  — free worksheet lead magnet
+       Replace the form action URL with the real Buttondown endpoint.
+       Sign up free at buttondown.email then copy the form action URL.
+  ============================================================ -->
+  <h2 class="section-title">Free resources &amp; updates</h2>
+  <section class="card" aria-label="Newsletter signup">
+    <p>
+      Sign up to receive a <strong>free worksheet</strong> and occasional updates on
+      new Green Lesson resources — no spam, unsubscribe any time.
+    </p>
+    <form class="newsletter-form"
+          action="https://buttondown.email/PLACEHOLDER"
+          method="post"
+          target="_blank">
+      <input type="email" name="email"
+             placeholder="your@email.com" required
+             aria-label="Email address">
+      <button type="submit" class="btn btn-green">Get the free worksheet</button>
+    </form>
+  </section>
+
+
+  <!-- ============================================================
+       CONTACT  — QR code (auto-generated) + link list
+       To change what the QR code points to, edit the `text:` value
+       in the <script> block at the bottom of this file.
+  ============================================================ -->
+  <h2 class="section-title" id="contact">Contact &amp; scan to connect</h2>
+  <section class="card" aria-label="Contact information and QR code">
+    <div class="contact-grid">
+
+      <!-- QR code is generated by the script at the bottom of the page -->
+      <div class="qr-wrap">
+        <div id="qr-code"></div>
+        <p class="qr-label">Scan to save contact</p>
+      </div>
+
+      <!-- Contact links -->
+      <div class="contact-links">
+        <p style="margin:0 0 0.25rem;">The quickest ways to reach me:</p>
+
+        <div class="contact-row">
+          <span class="icon">&#128172;</span>
+          <!-- Replace PLACEHOLDER with your number e.g. 447911123456 (no + or spaces) -->
+          <a href="https://wa.me/PLACEHOLDER" target="_blank" rel="noreferrer">WhatsApp</a>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon">&#128231;</span>
+          <!-- Replace with your real email address -->
+          <a href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon">&#127979;</span>
+          <a href="https://preply.com/en/tutor/PLACEHOLDER"
+             target="_blank" rel="noreferrer">Book on Preply</a>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon">&#128101;</span>
+          <a href="https://outschool.com/teachers/PLACEHOLDER"
+             target="_blank" rel="noreferrer">Group classes on Outschool</a>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon">&#128218;</span>
+          <a href="https://sheymath.gumroad.com/"
+             target="_blank" rel="noreferrer">Green Lesson shop</a>
+        </div>
+
+        <!-- Uncomment and fill in when social accounts are ready:
+        <div class="contact-row">
+          <span class="icon">&#128247;</span>
+          <a href="https://instagram.com/PLACEHOLDER" target="_blank" rel="noreferrer">@yourhandle on Instagram</a>
+        </div>
+        -->
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <span>Green Lesson &nbsp;·&nbsp; Shaghayegh V.</span>
+    <span>
+      <a href="https://sheymath.gumroad.com/" target="_blank" rel="noreferrer">&#127807; Green Lesson shop</a>
+      &nbsp;&nbsp;
+      <a href="https://preply.com/en/tutor/PLACEHOLDER" target="_blank" rel="noreferrer">Preply</a>
+      &nbsp;&nbsp;
+      <a href="https://outschool.com/teachers/PLACEHOLDER" target="_blank" rel="noreferrer">Outschool</a>
+      &nbsp;&nbsp;
+      <a href="mailto:hello@example.com">Email</a>
+    </span>
+  </footer>
+
+</div><!-- end .page -->
+
+
+<!-- ============================================================
+     QR CODE GENERATOR
+     Change the `text:` value to whatever you want the QR to encode.
+     Options: "https://wa.me/YOURNUMBER", your Preply URL, etc.
+     Library docs: https://github.com/davidshimjs/qrcodejs
+============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+  // vCard contact card — edit the fields below, then the QR updates automatically.
+  var vcard = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "FN:Shaghayegh V.",           // full display name
+    "EMAIL:hello@example.com",    // replace with real email
+    "TEL:+PLACEHOLDER",           // replace with WhatsApp number e.g. +447911123456
+    "URL:https://sheymath.gumroad.com/", // website
+    "NOTE:Maths tutor — GCSE\\, A Level\\, IB. English & Persian.",
+    "END:VCARD"
+  ].join("\n");
+
+  new QRCode(document.getElementById("qr-code"), {
+    text:         vcard,
+    width:        160,
+    height:       160,
+    colorDark:    "#1f4a35",
+    colorLight:   "#fffdf8",
+    correctLevel: QRCode.CorrectLevel.M
+  });
+</script>
+
+</body>
+</html>
